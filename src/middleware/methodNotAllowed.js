@@ -1,0 +1,14 @@
+function methodNotAllowed(allowedMethods) {
+    return function (req, res) {
+        res.set('Allow', allowedMethods);
+
+        res.status(405).json({
+            error: {
+                status: 405,
+                message: 'Method not allowed'
+            }
+        });
+    };
+}
+
+module.exports = methodNotAllowed;
